@@ -22,48 +22,7 @@ const init = async () => {
       console.error("Error connecting to database: " + error);
     });
 
-  // Model
-  const Record = mongoose.model("Record", {
-    artist: String,
-    title: String,
-    label: String,
-    speed: String,
-    size: Number,
-    discCount: Number,
-    releaseYear: Number,
-    genres: [String],
-  });
-
-  // Route
-  server.route([
-    {
-      method: "GET",
-      path: "/records",
-      handler: async (request, h) => {
-        try {
-          return await Record.find();
-        } catch (error) {
-          return h
-            .response("Error, couldn't ger records... " + error)
-            .code(500);
-        }
-      },
-    },
-    {
-      method: "POST",
-      path: "/records",
-      handler: async (request, h) => {
-        try {
-          const record = new Record(request.payload);
-          return await record.save();
-        } catch (error) {
-          return h
-            .response("Error, couldn't ger records... " + error)
-            .code(500);
-        }
-      },
-    },
-  ]);
+  require("./routes/record.routes")(server);
 
   await server.start();
   console.log("Server running on %s", server.info.uri);
