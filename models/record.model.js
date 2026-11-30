@@ -7,7 +7,7 @@ const recordSchema = mongoose.Schema({
   label: String,
   speed: String,
   size: Number,
-  discCount: Number,
+  multiDisc: Boolean,
   releaseYear: Number,
   genres: [String],
 });
