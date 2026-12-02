@@ -5,11 +5,11 @@ const currentYear = new Date().getFullYear();
 const recordSchema = mongoose.Schema({
   artist: {
     type: String,
-    required: true,
+    required: [true, "Du måste ange en artist"],
   },
   title: {
     type: String,
-    required: true,
+    required: [true, "Du måste ange en titel"],
   },
   label: String,
   speed: String,
