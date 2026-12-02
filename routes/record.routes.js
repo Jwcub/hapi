@@ -23,5 +23,10 @@ module.exports = (server) => {
       path: "/records/{id}",
       handler: recordController.deleteRecord,
     },
+    {
+      method: "PUT",
+      path: "/records/{id}",
+      handler: recordController.editRecord,
+    },
   ]);
 };

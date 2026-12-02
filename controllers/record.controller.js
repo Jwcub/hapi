@@ -1,5 +1,6 @@
 const Record = require("../models/record.model");
 
+// GET ALL RECORDS
 exports.getAllRecords = async (request, h) => {
   try {
     return await Record.find();
@@ -8,6 +9,7 @@ exports.getAllRecords = async (request, h) => {
   }
 };
 
+// GET ONE RECORD
 exports.getRecord = async (request, h) => {
   try {
     const rekord = await Record.findById(request.params.id);
@@ -21,6 +23,7 @@ exports.getRecord = async (request, h) => {
   }
 };
 
+// ADD A NEW RECORD
 exports.addRecord = async (request, h) => {
   try {
     const record = new Record(request.payload);
@@ -30,11 +33,12 @@ exports.addRecord = async (request, h) => {
   }
 };
 
+// DELETE A RECORD
 exports.deleteRecord = async (request, h) => {
   try {
     const recordId = request.params.id;
 
-    const deleteRecord = await Record.findOneAndDelete({ _id: recordId });
+    const deleteRecord = await Record.findOneAndDelete(recordId);
 
     if (!deleteRecord) {
       return h
@@ -44,5 +48,24 @@ exports.deleteRecord = async (request, h) => {
     return h.response("Record deleted").code(200);
   } catch (error) {
     return h.response("Error, couldn't delete record... " + error).code(500);
+  }
+};
+
+// PUT/EDIT A RECORD
+exports.editRecord = async (request, h) => {
+  try {
+    const recordId = request.params.id;
+    const newData = request.payload;
+    const record = await Record.findByIdAndUpdate(recordId, newData);
+
+    if (!record) {
+      return h
+        .response("Error, couldn't find and edit record... " + error)
+        .code(404);
+    } else {
+      return h.response("Record uppdated").code(200);
+    }
+  } catch (error) {
+    return h.response("Error, couldn't get record... " + error).code(500);
   }
 };
