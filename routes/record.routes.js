@@ -5,6 +5,13 @@ module.exports = (server) => {
   server.route([
     {
       method: "GET",
+      path: "/",
+      handler: (request, h) => {
+        return "API:t nås via /records";
+      },
+    },
+    {
+      method: "GET",
       path: "/records",
       handler: recordController.getAllRecords,
     },
