@@ -15,6 +15,11 @@ Denna uppgift går ut på att skapa en REST-webbtjänst med valfritt backend-ram
 |        |             |                                 |
 | DELETE | /records/id | Radera vinylskiva med valt id   |
 
+## Databas
+
+Webbtjänsten ansluter till MongoDb via Mongoose.
+
 ## Använd webbtjänsten
 
 Webbtjänsten finns tillgänglig vid:
+https://hapi-tvrd.onrender.com/
