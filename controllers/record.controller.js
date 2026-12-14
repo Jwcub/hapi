@@ -56,7 +56,10 @@ exports.editRecord = async (request, h) => {
   try {
     const recordId = request.params.id;
     const newData = request.payload;
-    const record = await Record.findByIdAndUpdate(recordId, newData);
+    const record = await Record.findByIdAndUpdate(recordId, newData, {
+      new: true,
+      runValidators: true,
+    });
 
     if (!record) {
       return h
