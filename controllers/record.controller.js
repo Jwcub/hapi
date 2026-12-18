@@ -38,7 +38,7 @@ exports.deleteRecord = async (request, h) => {
   try {
     const recordId = request.params.id;
 
-    const deleteRecord = await Record.findOneAndDelete(recordId);
+    const deleteRecord = await Record.findByIdAndDelete(recordId);
 
     if (!deleteRecord) {
       return h
