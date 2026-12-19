@@ -10,7 +10,10 @@ const init = async () => {
     host: "0.0.0.0",
     routes: {
       cors: {
-        origin: ["http://localhost:5173"],
+        origin: [
+          "http://localhost:5173",
+          "https://minvinylsamling.netlify.app",
+        ],
         headers: ["Accept", "Content-Type"],
         exposedHeaders: ["WWW-Authenticate", "Server-Authorization"],
         additionalExposedHeaders: ["X-Total-Count"],
